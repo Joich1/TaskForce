@@ -23,7 +23,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        
+        //não lembro
+        /*if (CameraTransform == null)
+        {
+            CameraTransform = Camera.main.transform;
+        }*/
     }
 
     private void Update()
