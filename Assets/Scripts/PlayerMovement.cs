@@ -2,15 +2,22 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Movement Settings")]
+    [SerializeField] private float walkSpeed = 6f;
+    [SerializeField] private float runSpeed = 12f;
+    [SerializeField] private float gravity = -20f;
+    [SerializeField] private float jumpHeight = 1.5f;
+
+    [Header("Third Person Camera")]
+    [SerializeField] private Transform CameraTransform; //arastar a main camera pra aqui
+    [SerializeField] private float turSmoothTime = 0.12f;
+
+    
+
+    private void Awake()
     {
-        
+        controller = GetComponent<CharacterController>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+
 }
