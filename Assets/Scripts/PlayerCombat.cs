@@ -39,8 +39,10 @@ public class PlayerCombat : MonoBehaviour
         }
     }
 
-
-
+    public void Start()
+    {
+        
+    }
 
 
     private void OnDrawGizmosSelected()

@@ -17,6 +17,7 @@ public class Health : MonoBehaviour
         if (isDead) return;
 
         currentHealth -= (int)damageAmount;
+        Debug.Log(gameObject.name + " dano " + damageAmount + " vida: " + currentHealth);
         if (currentHealth <= 0)
         {
             currentHealth = 0;
