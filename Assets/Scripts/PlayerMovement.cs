@@ -12,7 +12,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform CameraTransform; //arastar a main camera pra aqui
     [SerializeField] private float turSmoothTime = 0.12f;
 
-    
+    private CharacterController controller;
+    private Vector3 velocty;
+    private float SmoothVelocity;
 
     private void Awake()
     {
