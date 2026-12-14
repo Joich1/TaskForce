@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
+[RequireComponent(typeof(CharacterController))]
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -9,12 +11,12 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpHeight = 1.5f;
 
     [Header("Third Person Camera")]
-    [SerializeField] private Transform CameraTransform; //arastar a main camera pra aqui
+    [SerializeField] private Transform CameraTransform; // Arrastar a Main Camera (ou CameraPivot) pra aqui
     [SerializeField] private float turSmoothTime = 0.12f;
 
     private CharacterController controller;
-    private Vector3 velocty;
-    private float SmoothVelocity;
+    private Vector3 velocity;
+    private float turnSmoothVelocity;
 
     private void Awake()
     {
@@ -23,17 +25,72 @@ public class PlayerMovement : MonoBehaviour
 
     private void Start()
     {
-        //não lembro
-        /*if (CameraTransform == null)
+        // Se esquecer de arrastar no Inspector, pega a Main Camera automaticamente
+        if (CameraTransform == null && Camera.main != null)
         {
             CameraTransform = Camera.main.transform;
-        }*/
+        }
     }
 
     private void Update()
     {
-        
+        bool isShiftHeld = Input.GetKey(KeyCode.LeftShift);
+
+        if (Input.GetKeyDown(KeyCode.T))
+        {
+            RestartLevel();
+        }
+
+        // Mudar isso depois, não deixe ele pular infinitamente
+        if (Input.GetKeyDown(KeyCode.Space) /* && controller.isGrounded */)
+        {
+            velocity.y = Mathf.Sqrt(-2f * gravity * jumpHeight);
+        }
+
+        float moveX = Input.GetAxis("Horizontal");
+        float moveZ = Input.GetAxis("Vertical");
+
+        Vector3 inputDirection = new Vector3(moveX, 0f, moveZ);
+        bool isMoving = inputDirection.sqrMagnitude > 0.01f;
+        bool isRunning = isShiftHeld && isMoving;
+
+        float currentSpeed = isRunning ? runSpeed : walkSpeed;
+
+        Vector3 moveDirection = Vector3.zero;
+        if (isMoving)
+        {
+            // isso é pra fazer o player se mover na direção da camera, e não na direção do mundo
+            //Atan2 retorna o ângulo em radianos entre o eixo x e o ponto (x, y) no plano cartesiano.
+            //Rad2deg converte radianos para graus
+            float targetAngle = Mathf.Atan2(inputDirection.x, inputDirection.z) * Mathf.Rad2Deg + CameraTransform.eulerAngles.y;
+
+            // SmoothDampAngle suaviza a rotação do player para que ele não gire instantaneamente, mas sim de forma mais natural
+            // eulerAngles retorna a rotação do objeto em graus, e não em radianos
+            float smoothAngle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turSmoothTime);
+
+            // Aplica a rotação no corpo do player
+            transform.rotation = Quaternion.Euler(0f, smoothAngle, 0f);
+
+           // Gira o corpo do player suavemente para o ângulo calculado
+            // quarternion.Euler cria uma rotação a partir de ângulos em graus
+            //normalized normaliza o vetor, ou seja, faz com que ele tenha magnitude 1, para que a velocidade do player não seja afetada pela direção do movimento
+            moveDirection = (Quaternion.Euler(0f, smoothAngle, 0f) * Vector3.forward).normalized;
+        }
+
+        controller.Move(moveDirection * currentSpeed * Time.deltaTime);
+
+        if (controller.isGrounded && velocity.y < 0f)
+        {
+            velocity.y = -2f;
+        }
+
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
     }
 
-
+    public void RestartLevel()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 }
