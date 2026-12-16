@@ -54,8 +54,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         float moveX = Input.GetAxis("Horizontal");
-        float moveZ = Input.GetAxis("Vertical");;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
+        float moveZ = Input.GetAxis("Vertical");
         Vector3 inputDirection = new Vector3(moveX, 0f, moveZ);
         bool isMoving = inputDirection.sqrMagnitude > 0.01f;
         bool isRunning = isShiftHeld && isMoving;
