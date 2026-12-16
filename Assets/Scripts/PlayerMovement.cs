@@ -14,9 +14,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform CameraTransform; // Arrastar a Main Camera (ou CameraPivot) pra aqui
     [SerializeField] private float turSmoothTime = 0.12f;
 
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+
     private CharacterController controller;
     private Vector3 velocity;
     private float turnSmoothVelocity;
+    private string currentAnim;
+    private float attackAnimTime;
+
 
     private void Awake()
     {
