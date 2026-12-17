@@ -34,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
         // Se esquecer de arrastar no Inspector, pega a Main Camera automaticamente
         if (CameraTransform == null && Camera.main != null)
         {
-            CameraTransform = Camera.main.transform;
+            CameraTransform = Camera.main.transform;;
         }
     }
 
