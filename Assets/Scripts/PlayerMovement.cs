@@ -34,7 +34,12 @@ public class PlayerMovement : MonoBehaviour
         // Se esquecer de arrastar no Inspector, pega a Main Camera automaticamente
         if (CameraTransform == null && Camera.main != null)
         {
-            CameraTransform = Camera.main.transform;;
+            CameraTransform = Camera.main.transform;
+        }
+
+        if (animator == null)
+        {
+            animator = GetComponentInChildren<Animator>();
         }
     }
 
@@ -55,7 +60,9 @@ public class PlayerMovement : MonoBehaviour
 
         float moveX = Input.GetAxis("Horizontal");
         float moveZ = Input.GetAxis("Vertical");
+
         Vector3 inputDirection = new Vector3(moveX, 0f, moveZ);
+
         bool isMoving = inputDirection.sqrMagnitude > 0.01f;
         bool isRunning = isShiftHeld && isMoving;
 
@@ -82,6 +89,8 @@ public class PlayerMovement : MonoBehaviour
             moveDirection = (Quaternion.Euler(0f, smoothAngle, 0f) * Vector3.forward).normalized;
         }
 
+        if
+
         controller.Move(moveDirection * currentSpeed * Time.deltaTime);
 
         if (controller.isGrounded && velocity.y < 0f)
@@ -91,6 +100,25 @@ public class PlayerMovement : MonoBehaviour
 
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
+    }
+
+    //primeiro cria as variaveis animName e transitionTime dps faz crossFade da animação, depois puxa o animação atual para a variavel currentAnim, para que não fique repetindo a animação
+    public void PlayAnimation(string animName, float transitionTime = 0.2f)
+    {
+        if (animator == null || currentAnim == animName) return;
+
+        animator.CrossFade(animName, transitionTime);
+        currentAnim = animName;
+    }
+    
+    //primeiro cria as variaveis curentAnim e transition dps faz crossFade da animação, depois puxa o animação atual para a variavel currentAnim, para que não fique repetindo a animação
+    public void PlayAttackAnimation(string animAtual, float transition)
+    {
+        if (animator == null) return;
+
+        animator.CrossFade(animAtual, 0.05f, 0, 0f);
+        currentAnim = animAtual;
+        attackAnimTime = Time.time + transition;
     }
 
     public void RestartLevel()
