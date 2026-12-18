@@ -968,6 +968,7 @@ MonoBehaviour:
   jumpHeight: 1.5
   CameraTransform: {fileID: 0}
   turSmoothTime: 0.12
+  animator: {fileID: 0}
 --- !u!114 &1455120897
 MonoBehaviour:
   m_ObjectHideFlags: 0

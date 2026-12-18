@@ -89,7 +89,7 @@ public class PlayerMovement : MonoBehaviour
             moveDirection = (Quaternion.Euler(0f, smoothAngle, 0f) * Vector3.forward).normalized;
         }
 
-        if
+        if()
 
         controller.Move(moveDirection * currentSpeed * Time.deltaTime);
 
