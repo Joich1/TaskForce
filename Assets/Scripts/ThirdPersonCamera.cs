@@ -51,7 +51,7 @@ public class ThirdPersonCamera : MonoBehaviour
         transform.position = target.position + offset;
     }
 
-    public void SetLookAngle(float newYaw, float newPitch)
+    public void SetLookAngles(float newYaw, float newPitch)
     {
         yaw = newYaw;
         pitch = Mathf.Clamp(newPitch, minPitch, maxPitch);
