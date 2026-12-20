@@ -9,12 +9,8 @@ public class ThirdPersonCamera : MonoBehaviour
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 60f;
 
-    [Header("Camera Collision Settings")]
-    [SerializeField] private float cameraCollisionRadius = 0.2f;
-    [SerializeField] private LayerMask cameraCollisionLayers;
-
-    [Header("Lock-on Settings")]
-    
+    [Header("Lock-On")]
+    [SerializeField] private LockOnSystem lockOn;
 
     private float yaw;
     private float pitch;
@@ -27,23 +23,38 @@ public class ThirdPersonCamera : MonoBehaviour
         Vector3 angles = transform.eulerAngles;
         yaw = angles.y;
         pitch = angles.x;
+
+        if(lockOn == null && target != null)
+        {
+            lockOn = target.GetComponent<LockOnSystem>();
+        }
     }
 
     private void LateUpdate()
     {
         if(target == null) return;
-            
-        float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
-        float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
 
+        bool isLockedOn = lockOn != null && lockOn.CurrentTarget != null;
 
-        yaw += mouseX;
-        pitch -= mouseY;
-        pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        if (!isLockedOn)
+        {
+            float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
+            float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity * Time.deltaTime;
+
+            yaw += mouseX;
+            pitch -= mouseY;
+            pitch = Mathf.Clamp(pitch, minPitch, maxPitch);
+        }
 
         transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
 
         transform.position = target.position + offset;
+    }
+
+    public void SetLookAngle(float newYaw, float newPitch)
+    {
+        yaw = newYaw;
+        pitch = Mathf.Clamp(newPitch, minPitch, maxPitch);
     }
 
 }
