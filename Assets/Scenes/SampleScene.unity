@@ -581,19 +581,53 @@ PrefabInstance:
       value: HERO_GENOS_NORMAL_skin_lod_full
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 50c15ea2ebf254d40b600088c37cbfa9, type: 2}
+    - target: {fileID: 5866666021909216657, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 691558846}
   m_SourcePrefab: {fileID: 100100000, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
 --- !u!4 &691558844 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
   m_PrefabInstance: {fileID: 691558843}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &691558845 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: cfa35f56a1c95fc4fb9fbd5a09b81b90, type: 3}
+  m_PrefabInstance: {fileID: 691558843}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &691558846
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 691558845}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 50c15ea2ebf254d40b600088c37cbfa9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &763212442
 GameObject:
   m_ObjectHideFlags: 0
@@ -845,7 +879,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -966,9 +1000,9 @@ MonoBehaviour:
   runSpeed: 12
   gravity: -20
   jumpHeight: 1.5
-  CameraTransform: {fileID: 0}
+  CameraTransform: {fileID: 330585546}
   turSmoothTime: 0.12
-  animator: {fileID: 0}
+  animator: {fileID: 691558846}
 --- !u!114 &1455120897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -984,13 +1018,13 @@ MonoBehaviour:
   attackPoint: {fileID: 1857898988}
   attackRange: 2
   attackDamage: 20
-  attackRate: 0.5
+  attackRate: 0.25
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
   firstPunchAnim: Punch1
   secondPunchAnim: Punch2
-  attackAnimDuration: 0.5
+  attackAnimDuration: 0.25
 --- !u!1 &1481278907
 GameObject:
   m_ObjectHideFlags: 0
