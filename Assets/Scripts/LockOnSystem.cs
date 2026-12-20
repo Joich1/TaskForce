@@ -35,7 +35,7 @@ public class LockOnSystem : MonoBehaviour
 
     private void Update()
     {
-        // Apertou Q ou o botão do meio (rodinha) do mouse
+        // Apertou Q ou o sroll 
         if (Input.GetKeyDown(KeyCode.Q) || Input.GetMouseButtonDown(2))
         {
             if (CurrentTarget != null)
@@ -56,7 +56,7 @@ public class LockOnSystem : MonoBehaviour
             // Calcula a distância entre o player e o inimigo
             float distance = Vector3.Distance(transform.position, CurrentTarget.position);
 
-            // Se o inimigo foi destruído/desativado OU fugiu para muito longe, destrava sozinho
+            // Se o inimigo foi destruído destrava sozinho
             if (!CurrentTarget.gameObject.activeInHierarchy || distance > lockOnRadius * 1.3f)
             {
                 ClearTarget();
