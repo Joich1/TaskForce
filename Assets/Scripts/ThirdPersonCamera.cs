@@ -9,6 +9,13 @@ public class ThirdPersonCamera : MonoBehaviour
     [SerializeField] private float minPitch = -30f;
     [SerializeField] private float maxPitch = 60f;
 
+    [Header("Camera Collision Settings")]
+    [SerializeField] private float cameraCollisionRadius = 0.2f;
+    [SerializeField] private LayerMask cameraCollisionLayers;
+
+    [Header("Lock-on Settings")]
+    
+
     private float yaw;
     private float pitch;
 
