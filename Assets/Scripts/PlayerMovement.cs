@@ -15,12 +15,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float turSmoothTime = 0.12f;
 
     private CharacterController controller;
+    private LockOnSystem lockOn;
     private Vector3 velocity;
     private float turnSmoothVelocity;
 
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        lockOn = GetComponent<LockOnSystem>();
     }
 
     private void Start()
@@ -34,7 +36,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        bool isShiftHeld = Input.GetKey(KeyCode.LeftShift);
+        bool Shifited = Input.GetKey(KeyCode.LeftShift);
 
         if (Input.GetKeyDown(KeyCode.T))
         {
@@ -53,12 +55,38 @@ public class PlayerMovement : MonoBehaviour
         Vector3 inputDirection = new Vector3(moveX, 0f, moveZ);
 
         bool isMoving = inputDirection.sqrMagnitude > 0.01f;
-        bool isRunning = isShiftHeld && isMoving;
+        bool isRunning = Shifited && isMoving;
 
         float currentSpeed = isRunning ? runSpeed : walkSpeed;
 
+        bool isLockedOn = lockOn != null && lockOn.CurrentTarget != null;
         Vector3 moveDirection = Vector3.zero;
-        if (isMoving)
+
+        if(isLockedOn)
+        {
+            //
+            Vector3 lookDir = lockOn.CurrentTarget.position - transform.position;
+            lookDir.y = 0f;
+
+            if(lookDir.sqrMagnitude > 0.01f)
+            {
+                Quaternion targetRot = Quaternion.LookRotation(lookDir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRot, 15f * Time.deltaTime);
+            }
+
+            if (isMoving)
+            {
+                Vector3 camForward = CameraTransform.forward;
+                Vector3 camRight = CameraTransform.right;
+                camForward.y = 0f;
+                camRight.y = 0f;
+                camForward.Normalize();
+                camRight.Normalize();
+
+                moveDirection = (camForward * inputDirection.z + camRight * inputDirection.x).normalized;
+            }
+        }
+        else if (isMoving)
         {
             // isso é pra fazer o player se mover na direção da camera, e não na direção do mundo
             // Atan2 retorna o ângulo em radianos entre o eixo x e o ponto (x, y) no plano cartesiano.
