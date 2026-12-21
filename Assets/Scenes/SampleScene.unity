@@ -1138,6 +1138,12 @@ MonoBehaviour:
   maxPitch: 60
   cameraTransform: {fileID: 330585546}
   defaultDistance: 5
+  minDistance: 0.6
+  collisionRadius: 0.6
+  collisionSmooth: 15
+  CollisionLayers:
+    serializedVersion: 2
+    m_Bits: 1
   lockOn: {fileID: 1455120898}
 --- !u!1 &832575517
 GameObject:
