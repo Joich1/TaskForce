@@ -1136,7 +1136,9 @@ MonoBehaviour:
   mouseSensitivity: 150
   minPitch: -30
   maxPitch: 60
-  lockOn: {fileID: 0}
+  cameraTransform: {fileID: 330585546}
+  defaultDistance: 5
+  lockOn: {fileID: 1455120898}
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -1780,7 +1782,8 @@ GameObject:
   - component: {fileID: 1455120896}
   - component: {fileID: 1455120897}
   - component: {fileID: 1455120898}
-  m_Layer: 0
+  - component: {fileID: 1455120899}
+  m_Layer: 3
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -1966,7 +1969,27 @@ MonoBehaviour:
   cameraLookSpeed: 10
   targetHeightOffset: 1
   lockOnIndicator: {fileID: 48813648}
-  indicatorOffset: {x: 0, y: 0}
+  indicatorOffset: {x: 0, y: -5.52}
+--- !u!114 &1455120899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455120890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3aa872f454c398e4281ed60a9b16ae23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  level: 1
+  currentXP: 0
+  xpToNextLevel: 100
+  xpMultiplier: 1.25
+  attributePoints: 150
+  vitality: 10
+  strenght: 10
+  dexterity: 10
 --- !u!1 &1481278907
 GameObject:
   m_ObjectHideFlags: 0
@@ -2382,7 +2405,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1857898988}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AttackPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2416,7 +2439,7 @@ GameObject:
   - component: {fileID: 1909395922}
   - component: {fileID: 1909395921}
   - component: {fileID: 1909395920}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
