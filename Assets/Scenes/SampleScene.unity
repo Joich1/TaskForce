@@ -1789,6 +1789,7 @@ GameObject:
   - component: {fileID: 1455120897}
   - component: {fileID: 1455120898}
   - component: {fileID: 1455120899}
+  - component: {fileID: 1455120900}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -1996,6 +1997,22 @@ MonoBehaviour:
   vitality: 10
   strenght: 10
   dexterity: 10
+--- !u!114 &1455120900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1455120890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21863ecf87cd77c49aa819b4d8470b8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventorySystem
+  items:
+  - itemName: 
+    quantity: 2
+    isConsumable: 1
 --- !u!1 &1481278907
 GameObject:
   m_ObjectHideFlags: 0
