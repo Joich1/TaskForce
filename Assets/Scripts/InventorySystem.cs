@@ -62,7 +62,7 @@ public class InventorySystem : MonoBehaviour
                     items[i].quantity--;
                     if(items[i].quantity <=0)
                     {
-                        items.RemoveAt(i);
+                        items.RemoveAt(i);sed
                     }
                 }
 
